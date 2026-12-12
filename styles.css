@@ -35,3 +35,21 @@ button { cursor:pointer; }
 @media (min-width:750px){.bottom-nav{width:380px;left:50%;right:auto;transform:translateX(-50%);border-radius:18px 18px 0 0;height:70px}.nav-btn{min-width:90px}#content{padding-bottom:100px}}
 @media (max-width:800px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.kpi strong{font-size:25px}}
 @media (max-width:500px){#content{padding:22px 13px 125px}.topbar{padding:14px 16px;height:74px}.page-heading{align-items:flex-start}.page-heading h1{font-size:23px}.period-picker{width:100%;justify-content:space-between}.period-picker strong{flex:1}.card{padding:17px;border-radius:17px}.kpi-grid{gap:9px}.kpi{padding:17px 13px}.kpi small{font-size:11px}.kpi strong{font-size:22px}.donut-wrap{gap:13px}.donut{width:138px;height:138px}.donut-middle{width:89px;height:89px}.donut-middle strong{font-size:16px}.legend-row{font-size:11px;padding:6px 0}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal-panel{padding:19px}.entry-row{padding:11px 10px;gap:8px}.entry-amount{font-size:12px}.icon-btn{padding:6px}.recurring-row{gap:8px}.fab{right:18px}.notice{font-size:11px}}
+/* Verzia 2 — dvojúrovňové kategórie a ich podrobný správca. */
+.manage-group{border:1px solid var(--border);border-radius:13px;padding:12px 13px;margin:9px 0;background:#fbfcfe}
+.manage-group-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.manage-group-name{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;font-size:12px}
+.manage-group-name strong{font-size:13px}
+.manage-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.group-type-title{font-size:12px;font-weight:800;color:#52617a;margin:22px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+.group-type-title:first-child{margin-top:5px}
+.tiny-counter{font-size:10px;color:#8591a4;white-space:nowrap}
+.subcategory-chips{display:flex;flex-wrap:wrap;gap:5px}
+.subcategory-chips .category-chip{margin:0;padding:7px 8px;line-height:1.5}
+.chip-edit{border:0;color:#6b83b2;background:transparent;font-size:12px;padding:0 2px 0 6px}
+.empty-sub{font-size:11px;color:#9aa3b0;font-style:italic}
+.report-filter-heading{align-items:flex-end}
+.report-filter{min-width:190px}
+.report-filter select{padding:9px 11px}
+.primary-btn:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:500px){.report-filter-heading{align-items:stretch;flex-direction:column}.report-filter{width:100%}.manage-group-header{align-items:flex-start}}
