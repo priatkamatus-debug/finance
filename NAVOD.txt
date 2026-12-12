@@ -1,0 +1,20 @@
+# Moje financie 3.0 — synchronizácia zapojená do Firebase
+
+Konfigurácia `firebase-config.js` je už vyplnená podľa tvojho Firebase projektu `finance-e8cad` (údaje z obrazovky registrácie webovej aplikácie).
+
+## Pred aktualizáciou
+- Stiahni si z PC aj mobilu samostatnú JSON zálohu. Zálohy sa nesmú nahrávať do verejného repozitára.
+- Skontroluj, či Firestore Rules už boli publikované; `firestore.rules` v ZIP je len záložná kópia bezpečných pravidiel.
+- Firebase Authentication → Settings → Authorized domains → Add domain: `priatkamatus-debug.github.io` (bez `https://` a bez `/finance`).
+
+## Aktualizácia na GitHube
+Na https://github.com/priatkamatus-debug/finance zvoľ Add file / + → Upload files a nahraj presne týchto 6 súborov z koreňa ZIP: `index.html`, `app.js`, `styles.css`, `service-worker.js`, `sync.js`, `firebase-config.js`. Súbory s existujúcimi názvami prepíš. Nie celý ZIP. Potvrď Commit changes.
+
+## Prvé spustenie
+1. Na PC v https://priatkamatus-debug.github.io/finance/ obnov stránku (Ctrl + F5), prípadne ju otvor v novom súkromnom okne len na kontrolu rozhrania. Reálne údaje nahrávaj z bežného prehliadača, kde sú uložené.
+2. Nastavenia → Synchronizácia PC a mobilu → vytvor účet e-mail/heslo.
+3. Ak je cloud prázdny, na **PC s aktuálnymi údajmi** klikni „Nahrať údaje z tohto zariadenia do cloudu“.
+4. Na mobile otvor aplikáciu, prihlás sa rovnakým účtom a zvoľ „Načítať cloud a zapnúť synchronizáciu“. Ak má mobil novšie záznamy, pred potvrdením ich najprv samostatne zálohuj.
+5. Skús malý testovací zápis (1 €), over synchronizáciu na druhom zariadení, a zápis zmaž.
+
+**Pozor:** Synchronizácia nie je záloha verzií. Vymazanie sa prenesie na oba prístroje. Raz mesačne exportuj JSON na súkromné miesto. Nepridávaj platobnú kartu ani neprepínaj Firebase na platený Blaze. Pri dosiahnutí bezplatných limitov Spark sa služby môžu obmedziť.
