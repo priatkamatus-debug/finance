@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101c2a" />
+  <meta name="description" content="Bezplatná osobná aplikácia na sledovanie príjmov, výdavkov a sporenia." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Moje financie</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-left"><div class="brand-mark">€</div><div><div class="brand-name">Moje financie</div><div class="brand-subtitle">Osobný rozpočet</div></div></div>
+      <span class="offline-pill" id="network-pill">● Bezplatne</span>
+    </header>
+    <main id="content"></main>
+    <nav class="bottom-nav" aria-label="Hlavná navigácia">
+      <button data-nav="home" class="nav-btn active"><span class="nav-icon">◫</span><span>Prehľad</span></button>
+      <button data-nav="entries" class="nav-btn"><span class="nav-icon">≡</span><span>Zápisy</span></button>
+      <button data-nav="reports" class="nav-btn"><span class="nav-icon">▥</span><span>Analýza</span></button>
+      <button data-nav="settings" class="nav-btn"><span class="nav-icon">⚙</span><span>Nastavenia</span></button>
+    </nav>
+    <button class="fab" id="add-fab" data-action="add" aria-label="Pridať nový zápis">+</button>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
