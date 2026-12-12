@@ -1,4 +1,4 @@
-/* Moje financie 3 — voliteľný Firebase sync. Žiadne osobné údaje do GitHubu. */
+/* Moje financie 4 — synchronizácia, bezpečné automatické zápisy. */
 import { firebaseConfig } from './firebase-config.js';
 // Načítaj vzdialené knižnice až keď je konfigurácia vyplnená. Lokálna aplikácia funguje aj bez internetu.
 let initializeApp, getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut;
@@ -146,6 +146,7 @@ function acceptRemote(remote){
  if(!same(bridge.read(),merged))bridge.apply(merged);
  updatePill();renderPanel();
  if(unsent.length)scheduleFlush();
+ bridge.runAutomaticRecurring?.();
 }
 function scheduleFlush(){
  if(phase!=='connected')return;
@@ -173,6 +174,7 @@ async function flush(){
    base=clone(committed.data);revision=Math.max(revision,committed.revision);storeBase();
    const newLocal=applyOps(clone(committed.data),newSinceStart);
    if(!same(bridge.read(),newLocal))bridge.apply(newLocal);
+   bridge.runAutomaticRecurring?.();
    errorMessage='';
  }catch(err){errorMessage=presentError(err);}
  finally{
@@ -250,6 +252,7 @@ document.addEventListener('click',e=>{
 window.addEventListener('online',()=>{updatePill();if(phase==='error'&&account)void retry();else if(phase==='connected')scheduleFlush();});
 window.addEventListener('offline',()=>{updatePill();renderPanel();});
 renderPanel();updatePill();
+if(!configReady){bridge.runAutomaticRecurring?.();}
 if(configReady){
   (async()=>{
   try{

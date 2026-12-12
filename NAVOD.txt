@@ -1,20 +1,20 @@
-# Moje financie 3.0 — synchronizácia zapojená do Firebase
+# Moje financie 4.0 — automatické pravidelné položky
 
-Konfigurácia `firebase-config.js` je už vyplnená podľa tvojho Firebase projektu `finance-e8cad` (údaje z obrazovky registrácie webovej aplikácie).
+Pred aktualizáciou: v aplikácii na PC aj mobile stiahni zálohu JSON (Nastavenia > Stiahnuť zálohu JSON). Najprv skontroluj, že synchronizácia dokončila odosielanie údajov.
 
-## Pred aktualizáciou
-- Stiahni si z PC aj mobilu samostatnú JSON zálohu. Zálohy sa nesmú nahrávať do verejného repozitára.
-- Skontroluj, či Firestore Rules už boli publikované; `firestore.rules` v ZIP je len záložná kópia bezpečných pravidiel.
-- Firebase Authentication → Settings → Authorized domains → Add domain: `priatkamatus-debug.github.io` (bez `https://` a bez `/finance`).
+## Aktualizácia
+Do verejného repozitára https://github.com/priatkamatus-debug/finance/ nahraj z koreňa ZIP súbory app.js, styles.css, sync.js, service-worker.js a potvrď Commit changes. Ostatné súbory neupravuj. Nikdy nenahrávaj zálohy JSON na GitHub.
 
-## Aktualizácia na GitHube
-Na https://github.com/priatkamatus-debug/finance zvoľ Add file / + → Upload files a nahraj presne týchto 6 súborov z koreňa ZIP: `index.html`, `app.js`, `styles.css`, `service-worker.js`, `sync.js`, `firebase-config.js`. Súbory s existujúcimi názvami prepíš. Nie celý ZIP. Potvrď Commit changes.
+## Použitie
+Nastavenia > Pravidelné položky:
+- pri vytváraní zaškrtni „Automaticky zapisovať“, alebo
+- pri existujúcej položke klikni na „○ Ručne“ (zmení sa na „● Auto“).
+- pevné sumy: auto; variabilné: ručne.
 
-## Prvé spustenie
-1. Na PC v https://priatkamatus-debug.github.io/finance/ obnov stránku (Ctrl + F5), prípadne ju otvor v novom súkromnom okne len na kontrolu rozhrania. Reálne údaje nahrávaj z bežného prehliadača, kde sú uložené.
-2. Nastavenia → Synchronizácia PC a mobilu → vytvor účet e-mail/heslo.
-3. Ak je cloud prázdny, na **PC s aktuálnymi údajmi** klikni „Nahrať údaje z tohto zariadenia do cloudu“.
-4. Na mobile otvor aplikáciu, prihlás sa rovnakým účtom a zvoľ „Načítať cloud a zapnúť synchronizáciu“. Ak má mobil novšie záznamy, pred potvrdením ich najprv samostatne zálohuj.
-5. Skús malý testovací zápis (1 €), over synchronizáciu na druhom zariadení, a zápis zmaž.
+Auto platba sa zapíše v deň splatnosti alebo pri nasledujúcom otvorení / návrate do aplikácie, až keď synchronizácia načíta aktuálne údaje. Samotné otvorenie stránky alebo aplikácie je potrebné; bez neho sa nič na serveri samo nevykonáva.
 
-**Pozor:** Synchronizácia nie je záloha verzií. Vymazanie sa prenesie na oba prístroje. Raz mesačne exportuj JSON na súkromné miesto. Nepridávaj platobnú kartu ani neprepínaj Firebase na platený Blaze. Pri dosiahnutí bezplatných limitov Spark sa služby môžu obmedziť.
+Po zapnutí sa nepridávajú historické platby spred dnešného dňa; do budúcnosti aplikácia doplní zmeškané splatné obdobia pri otvorení (najviac za posledných 36 období). Pri dni 29.–31. sa používa posledný existujúci deň kratšieho mesiaca.
+
+Existujúce pravidelné položky zostávajú v režime RUČNE, kým ich sám neprepneš. Už vytvorené zápisy ani kategórie sa nemenia. Ak automatický zápis vymažeš, v danom období sa znovu nevytvorí; môžeš ho zapísať ručne. Na rôznych zariadeniach sa používa rovnaké ID automatického zápisu, takže nevznikajú dva identické auto zápisy.
+
+Zmena režimu alebo výdavku sa pri pripojení prenesie do Firebase; export JSON vždy obsahuje nové nastavenia. Pri súčasných konfliktných úpravách na viacerých zariadeniach si nechaj samostatnú zálohu.

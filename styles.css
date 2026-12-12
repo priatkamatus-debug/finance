@@ -56,3 +56,14 @@ button { cursor:pointer; }
 
 /* Verzia 3 — bezpečná voliteľná synchronizácia */
 .sync-card{margin-bottom:18px}.sync-card .section-sub{margin:7px 0 16px}.sync-content{font-size:13px;line-height:1.55}.sync-content p{color:var(--muted);font-size:12px;line-height:1.6}.sync-status{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-weight:700;color:#274568}.sync-dot{width:9px;height:9px;border-radius:50%;background:#aab8c7;flex-shrink:0}.sync-dot.ok{background:#119e7b}.sync-dot.warning{background:#f3a342}.sync-dot.bad{background:#d95666}.sync-buttons{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.sync-buttons button{line-height:1.4}.sync-email{font-weight:700;color:#1f3150;overflow-wrap:anywhere}.sync-note{margin-top:12px;border-left:3px solid #8da3c6;padding:10px 12px;background:#f5f8fc;border-radius:7px;font-size:12px;color:#405675}.sync-err{color:#ae3243!important;font-weight:650}.sync-auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:570px}.sync-auth-grid .wide{grid-column:1/-1}.sync-auth-grid input{padding:10px 12px;border:1px solid #dfe5ee;border-radius:10px;width:100%;font-size:14px}.sync-auth-grid label{display:block;color:#52617a;font-size:12px;font-weight:650;margin-bottom:6px}.sync-password-reset{background:transparent;border:0;text-decoration:underline;color:#5577a6;font-size:12px;cursor:pointer;padding:7px 0}@media(max-width:500px){.sync-auth-grid{grid-template-columns:1fr}.sync-auth-grid .wide{grid-column:auto}}
+
+/* Verzia 4 — automatické opakované platby */
+.auto-recurring-choice{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px;background:#f3f9f6;border:1px solid #d5ecdf;border-radius:12px;cursor:pointer}
+.auto-recurring-choice input{width:19px;height:19px;accent-color:#14886b;flex-shrink:0}
+.auto-recurring-choice span{display:flex;flex-direction:column;gap:3px}
+.auto-recurring-choice strong{font-size:13px;color:#213e34}
+.auto-recurring-choice small{font-size:11px;color:#55796b}
+.auto-toggle{border:1px solid #dce4ec;border-radius:9px;padding:8px 10px;white-space:nowrap;cursor:pointer;font-size:11px;font-weight:750;color:#697a8c;background:#f6f8fa}
+.auto-toggle.on{color:#08795b;background:#e8f8f0;border-color:#b8e4cb}
+.waiting-tag{white-space:nowrap;font-size:10px;font-weight:700;color:#73859a}
+@media (max-width:500px){.auto-toggle{padding:7px 8px;font-size:10px}.entry-row .auto-toggle{margin-left:auto}}
